@@ -1,0 +1,9 @@
+pre-commit:
+  commands:
+    format:
+      glob: "*.{js,jsx,ts,tsx,json,jsonc,css,html,md,yml,yaml}"
+      run: bunx oxfmt --write {staged_files}
+      stage_fixed: true
+    lint:
+      glob: "*.{js,jsx,ts,tsx}"
+      run: bunx oxlint --type-aware {staged_files}
